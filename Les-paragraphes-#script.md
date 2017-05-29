@@ -118,6 +118,14 @@ ________________
   - [**wait** - mise en attente limitée](#wait---mise-en-attente-limitée)
   - [**info** - affichage étiquette dans la console](#info---affichage-étiquette-dans-la-console)
 
+## Caractéristique des paragraphes #script
+________________
+Ce paragraphe sert à la déclaration d'un script. Il est identifié par son paramètre nom dont la valeur est libre et unique (deux scripts ne doivent pas avoir le même nom).
+
+Il contient une série d'instructions qui vont piloter le fonctionnement de chaque sprite auquel il est associé dans un paragraphe #element.
+
+Il peut y avoir plusieurs paragraphes #script.
+
 ## Les caractéristiques des instructions
 ________________
 Chaque instruction possède une ou plusieurs caractéristiques qui vont déterminer leur effet sur le moteur. Ces caractéristiques seront précisées pour chaque instruction. Il est important de les connaître pour maîtriser l'écriture des scripts.
