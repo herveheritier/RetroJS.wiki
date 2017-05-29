@@ -106,7 +106,7 @@ ________________
 
 - `showFps`
 
-  Provoque l'affichage du nombre d'image par seconde sous la map pour permettre de juger de la performance du scenario lors de la phase de développement.
+  Provoque l'affichage du nombre d'image par seconde sous la map pour permettre de juger de la performance du scenario lors de la phase de développement. Pour obtenir une valeur correcte pendant l'utilisation du moteur, l'utilisateur devra rester au minimum 5 secondes sur la page du navigateur (temps utilisé pour calculer un fps moyen).
 
   En l'absence de cette instruction, l'affichage du nombre d'image n'est pas réalisé.
 
