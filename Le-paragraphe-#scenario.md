@@ -15,7 +15,11 @@ ________________
     - [**showFps** - ?????](#showfps---)
     - [**unactiveOnColid** - ?????](#unactiveoncolid---)
 
-## Les verbes du paragraphe `#scenario`
+## Caractéristiques du paragraphe #scenario
+
+  Déclaration commune à tout le scénario, ce paragraphe obligatoire fourni au moteur les informations indispensables à l'initialisation du contexte d'exécution. Chaque verbe a son importance. Si un verbe est absent, alors une valeur par défaut est prise pour tout le scénario. 
+
+## Les verbes du paragraphe #scenario
 ________________
 
 ### **name** - nomme le scénario
@@ -36,11 +40,15 @@ ________________
 
   Donne la largeur de la zone de jeu. La dimension réelle sera cette largeur multiplié par la dimension donnée par le verbe `spriteSize`.
 
+  En l'absence de cette instruction, la largeur par défaut est de 16.
+
 ### **screenHeight** - hauteur de la zone de jeu
 
 - `screenHeight(hauteur)`
 
   Donne la hauteur de la zone de jeu. La dimension réelle sera cette hauteur multipliée par la dimension donnée par le verbe `spriteSize`.
+
+  En l'absence de cette instruction, la hauteur par défaut est de 16.
 
 ### **mapWidth** - largeur de la map de jeu
 
@@ -48,15 +56,21 @@ ________________
 
   Donne la largeur de la map de jeu. Cette dimension est exprimée en nombre de sprites.
 
+  En l'absence de cette instruction, la largeur par défaut de la map est de 16.
+
 ### **mapHeight** - hauteur de la zone de jeu
 
 - `mapHeight(hauteur)`
 
   Donne la hauteur de la map de jeu. Cette dimension est exprimée en nombre de sprites.
 
+  En l'absence de cette instruction, la hauteur par défaut de la map est de 16
+
 ### **mapOrigin** -
 
 ?????
+
+  En l'absence de cette instruction, colonne et ligne d'origine par défaut sont de 0.
 
 ### **spriteSize** - dimension d'un sprite
 
@@ -64,7 +78,26 @@ ________________
 
   Donne la dimension du coté en pixel d'une unité.
 
-### **thick** - ?????
-### **unit** - ?????
+  En l'absence de cette instruction, la dimension par défaut est de 16.
+
+### **thick** - unité de temps
+
+  La définition de cette instruction devrait être : Fixe la durée optimale d'un cycle d'exécution des scripts exprimée en millisecondes. Mais cette fonctionnalité n'est pas implantée et ne le sera peut-être jamais !
+
+  > Ce qu'il faut retenir sur la mesure du temps dans RetroJs est que le moteur vise une cadence de 60 cycles par secondes (dans la mesure où l'instruction requestAnimationFrame du navigateur dans lequel on exécute RetroJS est réglé sur cette fréquence). Si lors du développement on active l'affichage du nombre d'image par seconde avec l'instruction `showFps` dans le paragraphe #scenario, on pourra voir la vitesse réelle. Si elle est inférieure à 60fps après quelques secondes d'exécution alors on pourra conclure que l'équilibre entre la complexité du scénario, les performances du moteur RetroJS et du navigateur et la puissance de la machine n'est pas optimal. 
+
+  En l'absence de cette instruction, le thick par défaut est de 20.
+
+### **unit** - nombre de pixel à chaque déplacement d'un sprite, pour une vitesse de 1. 
+
+  Quand un sprite se déplace en utilisant l'une des instruction instruction `left`, `right`, `up`, `down`, `goLeft`, `goRight`, `goUp` ou `goDown` son déplacement en pixel est égale au produit de unit par la vitesse du sprite. Cette vitesse est de 1 par défaut et peut-être est modifiée dans le script du sprite par l'instruction `speed`.
+
+  En l'absence de cette instruction, le unit par défaut est de 2.
+
 ### **showFps** - ?????
+
+  En l'absence de cette instruction, l'affichage du nombre d'image n'est pas réalisé.
+
 ### **unactiveOnColid** - ?????
+
+  En l'absence de cette instruction, la détection des collision est activée par défaut.
