@@ -32,7 +32,9 @@ ________________
 
 - `background(#nom)`
 
-  ?????
+  Défini une image qui va servir de fond à la zone de jeu.
+
+  Note : cette instruction n'est pas encore implantée.
 
 ### **screenWidth** - largeur de la zone de jeu
 
@@ -66,9 +68,13 @@ ________________
 
   En l'absence de cette instruction, la hauteur par défaut de la map est de 16
 
-### **mapOrigin** -
+### **mapOrigin** - cellule origine de la map
 
-?????
+- `mapOrigin(col,row)`
+
+  Fixe la cellule de la map servant de point d'origine.
+
+  Note : cette instruction est implantée mais n'a pour l'instant pas d'utilité. Elle est prévue pour de future capacité comme la rotation de la map...
 
   En l'absence de cette instruction, colonne et ligne d'origine par défaut sont de 0.
 
