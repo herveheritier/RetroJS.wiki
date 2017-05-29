@@ -4,7 +4,7 @@ _____________
 # RetroJS
 _____________
 
-## TODO :
+## TODO
 documenter : 
 
 reset, getRegisterVar, ifEqualGoto, ifInfGoto, ifSupGoto, create, rotate, setRotation, setDxyOnAngle, move ( / _rend la main_), ifEqualGosub, ifInfGosub, ifSupGosub, followPath ( / _rend la main_), dequeue, enqueue, countNamed, printCenter, print, charMap, launchScenario, say, setDy, setDx, setRandomVar, 
@@ -15,7 +15,7 @@ ________________
 <!-- TOC -->
 
 - [RetroJS](#retrojs)
-    - [TODO :](#todo-)
+    - [TODO](#todo)
     - [Table des matières](#table-des-matières)
     - [Présentation de RetroJS](#présentation-de-retrojs)
         - [**RetroJS c'est quoi ?**](#retrojs-cest-quoi-)
