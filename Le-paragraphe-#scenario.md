@@ -8,12 +8,12 @@ ________________
     - [**screenHeight** - hauteur de la zone de jeu](#screenheight---hauteur-de-la-zone-de-jeu)
     - [**mapWidth** - largeur de la map de jeu](#mapwidth---largeur-de-la-map-de-jeu)
     - [**mapHeight** - hauteur de la zone de jeu](#mapheight---hauteur-de-la-zone-de-jeu)
-    - [**mapOrigin** -](#maporigin--)
+    - [**mapOrigin** - cellule origine de la map](#maporigin---cellule-origine-de-la-map)
     - [**spriteSize** - dimension d'un sprite](#spritesize---dimension-dun-sprite)
-    - [**thick** - ?????](#thick---)
-    - [**unit** - ?????](#unit---)
-    - [**showFps** - ?????](#showfps---)
-    - [**unactiveOnColid** - ?????](#unactiveoncolid---)
+    - [**thick** - unité de temps](#thick---unité-de-temps)
+    - [**unit** - nombre de pixel à chaque déplacement d'un sprite](#unit---nombre-de-pixel-%C3%A0-chaque-d%C3%A9placement-dun-sprite)
+    - [**showFps** - affichage du nombre d'images par secondes](#showfps---affichage-du-nombre-dimages-par-seconde)
+    - [**unactiveOnColid** - désactivation de la détection de collision](#unactiveoncolid---d%C3%A9sactivation-de-la-d%C3%A9tection-de-collision)
 
 ## Caractéristiques du paragraphe #scenario
 
@@ -94,16 +94,26 @@ ________________
 
   En l'absence de cette instruction, le thick par défaut est de 20.
 
-### **unit** - nombre de pixel à chaque déplacement d'un sprite, pour une vitesse de 1. 
+### **unit** - nombre de pixel à chaque déplacement d'un sprite
 
-  Quand un sprite se déplace en utilisant l'une des instruction instruction `left`, `right`, `up`, `down`, `goLeft`, `goRight`, `goUp` ou `goDown` son déplacement en pixel est égale au produit de unit par la vitesse du sprite. Cette vitesse est de 1 par défaut et peut-être est modifiée dans le script du sprite par l'instruction `speed`.
+- `unit(nombre_de_pixels)`
+
+  Quand un sprite se déplace en utilisant l'une des instructions `left`, `right`, `up`, `down`, `goLeft`, `goRight`, `goUp` ou `goDown` son déplacement en pixel est égal au produit de unit par la vitesse du sprite. Cette vitesse est de 1 par défaut et peut-être est modifiée dans le script du sprite par l'instruction `speed`.
 
   En l'absence de cette instruction, le unit par défaut est de 2.
 
-### **showFps** - ?????
+### **showFps** - Affichage du nombre d'images par seconde
+
+- `showFps`
+
+  Provoque l'affichage du nombre d'image par seconde sous la map pour permettre de juger de la performance du scenario lors de la phase de développement.
 
   En l'absence de cette instruction, l'affichage du nombre d'image n'est pas réalisé.
 
-### **unactiveOnColid** - ?????
+### **unactiveOnColid** - désactivation de la détection de collision
+
+- `unactiveOnColid`
+
+  Désactive la détection des collisions du moteur RetroJS. Peut-être utilisée lors de la phase de développement mais également dans la version finalisée d'un scénario quand aucun script n'utilise cette capacité ; permet dans ce dernier cas d'améliorer les performances du moteur.
 
   En l'absence de cette instruction, la détection des collision est activée par défaut.
