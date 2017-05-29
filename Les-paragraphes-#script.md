@@ -1,0 +1,812 @@
+________________
+# Les paragraphes `#script`
+________________
+## Les caractéristiques des instructions
+________________
+Chaque instruction possède une ou plusieurs caractéristiques qui vont déterminer leur effet sur le moteur. Ces caractéristiques seront précisées pour chaque instruction. Il est important de les connaître pour maîtriser l'écriture des scripts.
+
+- effet immédiat
+
+  les instructions à effet immédiat produisent leur effet dès quelles sont rencontrées
+
+  *La plupart des instructions sont à effet immédiat*
+
+- effet prolongé
+
+  les instructions à effet prolongée commencent à produire un effet quand elles sont rencontrées et cet effet continue à se produire tant qu'aucune instruction identique ne vienne interrompre ou remplacer son effet.
+
+- effet différé unique
+
+  les instructions à effet différé unique ne produisent pas d'effet immédiat ; leur effet se produira plus tard et seulement quand une condition particulière surviendra. Cet effet ne sera produit qu'une seule et unique fois. L'effet peut être interrompu avant qu'il ne se produise si une instruction spécifique dédiée est rencontrée.
+
+- effet différé permanent
+
+  les instructions à effet différé permanent ne produisent pas d'effet immédiat ; leur effet se produira plus tard et à chaque fois qu'une condition particulière surviendra. L'effet peut être interrompu si une instruction spécifique dédiée est rencontrée.
+
+  *Verbes d'instructions à effet différé permanent : onColidGoto, onColidPost, out, outRight, outLeft, outUp, outDown, onReceiveGoto*
+
+- directive
+
+  les instructions directives servent à préciser les conditions d'exécution de certaines instructions. La liste des instructions concernées sera précisée pour chaque directive.
+
+  *Verbes d'instructions directives : decor, material, mobile*
+
+- rend la main
+
+  Les verbes d'instructions rendant la main au moteur sont les seuls qui éviteront qu'un script boucle et bloque le moteur.
+
+  Quand le script de chaque sprite est exécuté lors d'un cycle du moteur, toutes les instructions sont déroulées à partir de celle suivant la dernière exécutée lors du précédent cycle et soit jusqu'à rencontrer la fin du script ou soit juste après l'exécution d'une instruction qui rend la main au moteur.
+
+  *Verbes d'instructions rendant la main au moteur : x, y, right, left, up, down, goRight, goLeft, goUp, goDown, kill, nop, stay, wait, move, followPath*
+
+_______________
+## Structuration du code
+_______________
+- `:etiquette`
+
+  Permet d'identifier un emplacement dans le code, elle peut
+être utilisé pour faire un débranchement.
+ 
+- `*[*]`
+
+  Balise de début de commentaire. La balise est tout ce qui le
+suit jusqu'à la fin de la ligne sera ignoré.
+
+- `$variable`
+
+  Les termes utilisés comme paramètres d'instruction peuvent être 
+des variables. Les variables sont préfixées par `$`.
+
+- `instruction`  
+ou  
+`instruction(terme[,terme])`
+
+  Une instruction sans paramètres est composé d'un seul verbe. Si elle contient des paramètres, ils seront fournis après le verbe, entre parenthèses, dans un ordre donné et séparés par une virgule . Le nombre de paramètres dépend de chaque instruction. Chaque paramètre peut-être une valeur, une étiquette (qui n'est pas ici précédée de `:`) ou une variable.
+
+_______________
+## Les verbes d'opération sur les variables
+_______________
+
+### **setVar** - affectation
+
+- `setVar($variable,@motClef)`  
+ou  
+`setVar($variable,entier)`
+
+  La première forme permet d'affecter à une variable une donnée propre au sprite.
+
+  Les `@motClef`s possibles sont :  
+    - `@col` : position colonne du sprite
+    - `@row` : position ligne du sprite
+    - `@x` : position horizontale au pixel du sprite
+    - `@y` : position verticale au pixel du sprite
+    - `@dx` : vitesse horizontale au pixel du sprite
+    - `@dy` : vitesse verticale au pixel du sprite
+    - `@maxcol` : numéro de colonne maxi de la map
+    - `@maxrow` : numéro de ligne maxi de la map
+    - `@rotation` : orientation du sprite
+
+  La seconde forme permet d'affecter une valeur entière à la variable.
+
+### **compute** - calcul
+
+- `compute($variable,formula)`
+
+  Calcul la valeur de la formule après avoir remplacé les éventuels
+`@motClef`s présents dans celle-ci.
+
+  La formule est transformée en valeur par le moteur en utilisant l'instruction javascript eval. Cette particularité permet d'utiliser les capacités du langage javascript, mais c'est aussi un risque ; son utilisation doit être faites en connaissance de cause, ce peut-être un moyen pratique de hack du moteur mais aussi une faille de sécurité à ne pas négliger ! 
+
+______________
+## Les verbes de gestion des collisions
+______________
+
+### **colidable** - participe aux collisions
+### **uncolidable** - ne participe pas aux collisions
+
+### **onColidGoto** - débranchement sur collision
+
+- `onColidGoto(nomSprite,etiquette[,etiquette])`  
+_effet différé permanent_  
+
+  Détection de collision avec un autre sprite nommé *nomSprite*. Quand la collision se produira alors il y aura un débranchement vers l'étiquette ou si plusieurs étiquettes sont données alors vers une des étiquettes tirée au sort (tirage au sort à chaque détection). Tout nouvel appel aux instructions `onColidGoto` ou `onColidPost` vers `nomSprite` viendra en remplacer l'effet. L'appel d'une instruction `uncolid` ou `uncolid(nomSprite)` annulera son effet.
+
+### **onColidPost** - envoi de message sur collision
+
+- `onColidPost(nomSprite,message)`  
+_effet différé permanent_  
+
+  Détection de collision avec un autre sprite nommé *nomSprite*. Quand la collision se produira alors il y aura émission du `message` à tous les sprites nommés `nom`. Un autre appel à `onCollidPst` avec le même `nomSprite` est nécessaire pour modifier le message à émettre. Tout nouvel appel aux instructions `onColidGoto` ou `onColidPost` viendra en remplacer l'effet. L'appel d'une instruction `uncolid` ou `uncolid(nomSprite)` annulera sont effet.
+
+### **isColidGoto** - débranchement sur collision
+
+- `isColidGoto(nomSprite,etiquette[,etiquette])`  
+_effet immédiat_
+
+  Détection de collision avec un autre sprite nommé *nomSprite*. Si la collision est encours alors il y a un débranchement vers l'étiquette ou si plusieurs étiquettes sont données alors vers une des étiquettes tirée au sort (tirage au sort à chaque détection).
+
+  Quand un sprite est détecté, il est mémorisé dans le registre.
+
+### **isColidPost** - envoi de message sur collision
+
+- `isColidPost(nomSprite,message)`  
+_effet immédiat_
+
+  Détection de collision avec un autre sprite nommé *nomSprite*. Si la collision est en cours alors il y a émission du `message` à tous les sprites nommés `nom`.
+
+### **collisionRadius** - rayon de collision
+
+- `collisionRadius(rayon)`  
+_effet prolongé_
+
+  Lors de la détection de collision, la position des sprites est comparée. Cette comparaison se fait par mesure de la distance séparant le centre des sprites. Si cette distance est inférieure à la somme des rayons de 2 sprites alors la collision est confirmée. `collisionRadius` permet de forcer pour le sprite le `rayon` utilisé par ce calcul.
+
+  Attention, cette propriété est automatiquement recalculée après appel des instructions `sx`, `sy`, `animation()`, `map()` et `image()`. Un nouvel appel de `collisionRadius(rayon)` devra être effectué si le `rayon` souhaité est différent de la moitié du sprite.
+
+### **uncolid** - fin de collision
+
+- `uncolid`  
+  ou  
+  `uncolid(nomSprite)`  
+  _effet immédiat_
+
+  Met fin à la détection de collision, avec tous les sprites pour la 1ère forme, seulement avec les sprites nommés pour la 2nde forme.
+
+____________
+## Les verbes de détection de la position
+____________
+
+### **isColInvalid** - controle la validité d'une colonne
+
+- `isColInvalid(colonne,etiquette)`
+  _effet immédiat_
+
+  Si la valeur de colonne fournie est hors des limites débranchement à l'étiquette.
+
+### **isRowInvalid** - controle la validité d'une ligne
+
+- `isRowInvalid(ligne,etiquette)`
+  _effet immédiat_
+
+  Si la valeur de ligne fournie est hors des limites débranchement à l'étiquette.
+  
+### **out** - sortie de la zone d'affichage
+
+- `out(etiquette)`  
+  _effet différé permanent_
+
+  Quand le sprite sortira de la zone d'affichage alors il y aura un débranchement à l'étiquette. Déclenché seulement par `up`, `down`, `left`, `right`, `goUp`, `goDown`, `goLeft`, `goRight` et `move`.
+
+### **outRight** - sortie par la droite de la zone d'affichage
+
+- `outRight(etiquette)`  
+  _effet différé permanent_
+
+  Quand le sprite sortira de la zone d'affichage par la droite alors il y aura un débranchement à l'étiquette. Déclenché seulement par `right`, `goRight` et `move`.
+
+### **outLeft** - sortie par la gauche de la zone d'affichage
+
+- `outLeft(etiquette)`  
+_effet différé permanent_
+
+  Quand le sprite sortira de la zone d'affichage par la gauche alors il y aura un débranchement à l'étiquette. Déclenché seulement par `left`, `goLeft` et `move`.
+
+### **outUp** - sortie par le haut de la zone d'affichage
+
+- `outUp(etiquette)`  
+_effet différé permanent_
+
+  Quand le sprite sortira de la zone d'affichage par le haut alors il y aura un débranchement à l'étiquette. Déclenché seulement par `up`, `goUp` et `move`.
+
+### **outDown** - sortie par le bas de la zone d'affichage
+
+- `outDown(etiquette)`  
+_effet différé permanent_
+
+  Quand le sprite sortira de la zone d'affichage par le bas alors il y aura un débranchement à l'étiquette. Déclenché seulement par `down`, `goDown` et `move`.
+
+### **isPlace** - teste de position
+
+- `isPlace(colonne,ligne,etiquette)`  
+_effet immédiat_
+
+  Débranchement à l'étiquette si le sprite est à la position indiquée.
+
+### **isCol** - teste de position colonne
+
+- `isCol(colonne,etiquette)`  
+_effet immédiat_
+
+  Débranchement à l'étiquette si le sprite est dans la colonne indiquée.
+
+### **isRow** - teste de position ligne
+
+- `isRow(colonne,etiquette)`  
+_effet immédiat_
+
+  Débranchement à l'étiquette si le sprite est dans la ligne indiquée.
+
+### **onCount** - test de présence
+
+- `onCount(nomSprite,etiq0,etiq1,etiq2,etiq3,etiq4)`  
+_effet immédiat_
+
+  Compte la présence des sprites nommés `nomSprite` autour du sprite. Débranchment à l'étiquette correspondant au nombre compté ; si aucun `nomSprite` autour, alors débranchement à l'étiquette `etiq0`, si un seul, débranchement à `etiq1`, ...
+
+______________
+## Les verbes de gestion des entrées / sorties
+______________
+
+### **key** - débranchement si touche pressée
+
+- `key(keyCode,etiquette)`
+_effet immédiat_
+
+  Débranchement à l'étiquette si la touche *keyCode* est enfoncée au moment de l'appel de la fonction. 
+
+### **lastKey** - débrachement si dernière touche pressée
+
+- `lastKey(keyCode,etiquette)`
+_effet immédiat_
+
+  Débranchement à l'étiquette si la touche *keyCode* est la dernière touche
+pressée. 
+
+### **keyGosub** - routine déclenchée si touche pressée
+
+- `keyGosub(keyCode,etiquette)`
+_effet immédiat_
+
+  Appel d'une routine si la touche *keyCode* est enfoncée au moment de l'appel de la fonction. 
+
+### **keyEnter** - routine déclenchée si touche enfoncée
+
+- `keyEnter(keyCode,etiquette)`
+_effet immédiat_
+
+  Appel d'une routine si la touche *keyCode* est enfoncée au moment de l'appel de la fonction. 
+
+### **keyExit** - routine déclenché si touche relachée 
+
+- `keyExit(keyCode,etiquette)`
+_effet immédiat_
+
+  Appel d'une routine si la touche *keyCode* est relachée au moment de l'appel de la fonction. 
+
+________________
+## Les verbes de gestion des image, animation et affichage
+_____________________
+
+### **decor** - sprite comme élément du décor
+
+- `decor`  
+_directive (concerne `image`, `map`, `animation`)_
+
+  L'image du sprite sera affichée en fond d'écran. Cette instruction est une directive à appeler avant les instructions `image`, `map` et `animation` pour qu'elle soit prise en compte.
+
+### **material** - sprite comme élément intermédiaire
+
+- `material`  
+_directive (concerne `image`, `map`, `animation`)_
+
+  L'image du sprite sera affichée au-dessus du fond d'écran, mais en-dessous des sprites mobiles. Cette instruction est une directive à appeler avant les instructions `image`, `map` et `animation` pour qu'elle soit prise en compte.
+
+### **mobile** - sprite comme élément principal
+
+- `mobile`  
+_directive (concerne `image`, `map`, `animation`)_
+
+  L'image du sprite sera affichée au dessus du fond d'écran et des sprites intermédiaires. Cette instruction est une directive à appeler avant les instructions `image`, `map` et `animation` pour qu'elle soit prise en compte.
+
+### **image** - chargement d'une image simple
+
+- `image(imageId)`  
+_effet immédiat_
+
+  L'image du sprite est chargée à partir d'une image déclarée dans la page html par un tag `<img>`.
+ 
+  Pour que le moteur retrouve le tag, il faut lui fournir un `imageId` qui respecte la terminologie des sélecteurs CSS. Par exemple si le tag est `<img id="lapin">` alors la fonction sera écrite `image(#lapin)`.
+
+### **map** - chargement d'un image depuis une spriteMap
+
+- `map(imageId,colonnes,lignes,numero)`  
+_effet immédiat_
+
+  L'image du sprite est chargée à partir d'une portion d'une image spriteMap déclarée dans la page html par un tag `<img>`.
+ 
+  Le nombre et la répartition des images dans la spriteMap est précisé par les nombres de `colonnes` et de `lignes`.
+ 
+  L'image du sprite est celle portant l'indice `numero`.
+ 
+  Pour que le moteur retrouve le tag, il faut lui fournir un `imageId` qui respecte la terminologie des sélecteurs CSS. Par exemple si le tag est `<img id="lapin">` et que l'image est la 7ème dans un spriteMap composé de 5 colonnes et 2 lignes alors la fonction sera écrite `map(#lapin,5,2,6)`. 
+
+### **animation** - chargement d'une animation
+
+- `animation(imageId,colonnes,lignes,periode)`  
+_effet immédiat_
+
+  L'animation du sprite est chargé à partir d'une image spriteMap déclarée dans la page html par un tag `<img>`.
+
+  Le nombre et la répartition des images dans la spriteMap est précisé par les nombres de `colonnes` et de `lignes`.
+
+  La période est le nombre de cycles pendant lequel on affichera chacune des images de l'animation avant de passer à la suivante.
+
+  Pour que le moteur retrouve le tag, il faut lui fournir un `imageId` qui respecte la terminologie des sélecteurs CSS. Par exemple si le tag est `<img id="lapin">` et que  'animation est décomposée en 5 colonnes et 2 lignes, et que chaque image sera affichée pendant 4 cycles alors la fonction sera écrite `animation(#lapin,5,2,4)`.
+
+  _L'appel de cette instruction ne déclenche pas l'animation, pour cela il faut utiliser l'instruction `anime`._
+
+### **anime** - lance un animation
+
+- `anime(debut,fin)`  
+_effet prolongé_
+
+  Lance une animation cyclique entre les images d'indice `debut` et `fin`.
+
+  _L'animation doit préalablement être chargée, pour cela il faut utiliser l'instruction `animation`._
+
+### **isAnimeGoto** - test l'image d'une animation
+### **hide** - cache le sprite
+
+- `hide`  
+_effet immédiat_
+
+  Le sprite n'est plus affichée.
+
+### **show** - montre le sprite
+
+- `show`  
+_effet immédiat_
+
+  Le sprite est affiché.
+
+### **sx** - échelle horizontale
+
+- `sx(zoom)`  
+_effet immédiat_
+
+  Modifie l'échelle horizontale pour l'affichage du sprite.
+
+### **sy** - échelle verticale
+
+- `sy(zoom)`  
+_effet immédiat_
+
+  Modifie l'échelle verticale pour l'affichage du sprite.
+
+_____________
+## Les verbes de gestion de la position du sprite
+_____________
+
+### **x** - position horizontale au pixel près
+
+- `x(x)`  
+_effet immédiat_ / _rend la main_
+
+### **y** - position verticale au pixel près
+
+- `y(y)`  
+_effet immédiat_ / _rend la main_
+
+### **col** - position colonne
+
+- `col(colonne)`  
+_effet immédiat_
+
+### **row** - position ligne
+
+- `row(ligne)`  
+_effet immédiat_
+
+### **replace** - repositionne
+
+- `replace`  
+_effet immédiat_
+
+  Force le recalcul de la position du sprite pour qu'il soit centré exactement sur la colonne et la ligne où il est localisé. À utiliser pour ajuster le placement, par exemple quand une instruction de déplacement a été interrompue par un événement.
+
+______________
+## D-Map
+La D-Map est une représentation des éléments de la carte que l'on aura souhaité mémoriser pour faire une recherche de chemin ou un contrôle de visibilité. Les éléments mémorisé dans la D-Map sont des sprites ; on ne mémorisera pas les sprites qui ne doivent pas intervenir dans la recherche de chemin ou le contrôle de visibilité, sinon le résultat obtenu ne sera pas conforme.
+______________
+
+### **dmapIn** - mémorisation dans la D-Map
+
+- `dmapIn`  
+_effet immédiat_
+
+  Le nom du sprite est mémorisé à son emplacement actuel (colonne,ligne) dans la D-Map.
+
+### **dmapOut** - effacement dans la D-Map
+
+- `dmapOut`  
+_effet immédiat_
+
+  Le nom du sprite est retiré de la D-Map.
+
+### **seeUp** - recherche en haut dans la D-Map
+
+- `seeUp(nomSprite,etiquette)`  
+_effet immédiat_
+
+  Recherche dans la D-Map du premier emplacement non vide situé au-dessus du sprite (dans la même colonne). Si le nom trouvé est `nomSprite` alors débranchement à l'étiquette.
+
+### **seeDown** - recherche en bas dans la D-Map
+
+- `seeDown(nomSprite,etiquette)`  
+_effet immédiat_
+
+  Recherche dans la D-Map du premier emplacement non vide situé en-dessus du sprite (dans la même colonne). Si le nom trouvé est `nomSprite` alors débranchement à l'étiquette.
+
+### **seeLeft** - recherche à gauche dans la D-Map
+
+- `seeLeft(nomSprite,etiquette)`  
+_effet immédiat_
+
+  Recherche dans la D-Map du premier emplacement non vide situé à gauche du sprite (sur la même ligne). Si le nom trouvé est `nomSprite` alors débranchement à l'étiquette.
+
+### **seeRight** - recherche à droite dans la D-Map
+
+- `seeRight(nomSprite,etiquette)`  
+_effet immédiat_
+
+  Recherche dans la D-Map du premier emplacement non vide situé à droite du sprite (sur la même ligne). Si le nom trouvé est `nomSprite` alors débranchement à l'étiquette.
+
+### **bestWay** - recherche le meilleur chemin dans la D-Map
+
+- `bestWay(nomSprite,etiqUp,etiqDown,etiqLeft,etiqRight)`  
+_effet immédiat_
+
+  Recherche dans la D-Map le meilleur chemin pour rejoindre le sprite nommé `nomSprite` et débranchement à l'étiquette correspondant à la direction proposée. Si aucun chemin n'est trouvé alors il n'y a pas de débranchement et on passe à l'instruction suivante.
+
+### **bestWayTo** - recherche le meilleur chemin dans la D-Map
+
+- `bestWayTo(colonne,ligne,etiqUp,etiqDown,etiqLeft,etiqRight)`  
+_effet immédiat_
+
+  Recherche dans la D-Map le meilleur chemin pour rejoindre l'emplacement (colonne,ligne) et débranchement à l'étiquette correspondant à la direction proposée. Si aucun chemin n'est trouvé alors il n'y a pas de débranchement et on passe à l'instruction suivante.
+
+______________
+## Les verbes de gestion du déplacement du sprite
+_____________
+
+### **up** - déplacement vers le haut en unités pondérées
+
+- `up(y)`
+_effet immédiat_ / _rend la main_
+
+  Le déplacement se fait progressivement sur la base d'une unité multipliée par le facteur de vitesse. Il faut plusieurs frames pour que le déplacement soit complètement réalisé. C'est seulement quand le déplacement est terminé que l'on passe à l'instruction suivante. 
+
+  _Peut-être interrompu par une instruction a effet différé._
+
+### **down** - déplacement vers le bas en unités pondérées
+
+- `down(y)`  
+_effet immédiat_ / _rend la main_
+
+  Même principe que pour `up`.
+
+### **left** - déplacement vers la gauche en unités pondérées
+
+- `left(x)`  
+_effet immédiat_ / _rend la main_
+
+  Même principe que pour `up`.
+
+### **right** - déplacement vers la droite en unités pondérées
+
+- `right(x)`  
+_effet immédiat_ / _rend la main_
+
+  Même principe que pour `up`.
+
+### **goUp** - déplacement d'une ligne vers le haut
+
+- `goUp`  
+_effet immédiat_ / _rend la main_
+
+  Le déplacement se fait progressivement sur la base d'une unité multipliée par le facteur de vitesse. Il faut plusieurs frames pour que le déplacement soit complètement réalisé. C'est seulement quand le déplacement est terminé que l'on passe à l'instruction suivante.
+
+  _Peut-être interrompu par une instruction a effet différé._
+
+### **goDown** - déplacement d'une ligne vers le bas
+
+- `goDown`  
+_effet immédiat_ / _rend la main_
+
+  Même principe que pour `goUp`.
+
+### **goLeft** - déplacement d'une colonne vers la gauche
+
+- `goLeft`  
+_effet immédiat_ / _rend la main_
+
+  Même principe que pour `goUp`.
+
+### **goRight** - déplacement d'une colonne vers la droite
+
+- `goRight`  
+_effet immédiat_ / _rend la main_
+
+  Même principe que pour `goUp`.
+
+### **speed** - facteur de vitesse
+
+- `speed(vitesse)`
+_effet immédiat_
+
+  Modifie la vitesse de déplacement du sprite mais aussi l'écoulement du temps pour l'instruction `wait`. La `vitesse` doit être positive. Elle est initialement à 1. Une valeur supérieure correspond à une accélération. Une valeur nférieure à une décélération.
+
+  _On conseille d'utiliser les puissances de 2 pour la_
+  _vitesse choisie (puissances positives ou négatives)_
+
+______________
+## Les verbes de test, de débranchements et de séquencement
+_____________
+
+### **stay** - mise en attente
+- `stay`  
+_effet immédiat_ / _rend la main_
+
+  Cette instruction est rejouée indéfiniment. Permet de mettre le script en pause jusqu'à ce qu'une détection d'événement provoque un débranchement vers un étiquette.
+
+### **goto** - débranchement inconditionnel
+
+- `goto(etiquette[,etiquette])`  
+_effet immédiat_
+
+  Débranchement à l'étiquette. Si plusieurs étiquettes, alors débranchement à une des étiquettes tirée au sort.
+
+### **gosub** - appel d'une routine
+
+- `gosub(etiquette[,etiquette])`  
+_effet immédiat_
+
+  Mémorisation de l'emplacement de l'instruction dans la pile d'appel, puis débranchement à l'étiquette. Si plusieurs étiquettes, alors débranchement à une des étiquettes tirée au sort.
+
+### **return** - retour en fin de routine
+
+- `return`  
+_effet immédiat_
+
+  Si la pile d'appel n'est pas vide alors retour à l'instruction suivant le dernier mémorisé dans la pile d'appel ; cet emplacement est retiré de la pile. Sans effet si la pile est vide.
+
+### **noReturn** - retour en fin de routine
+
+- `noReturn`  
+_effet immédiat_
+
+  Vide la pile d'appel de la toute dernière adresse de retour. À utiliser avec précaution.
+
+### **drainStack** - nettoyage de la pile d'appel des routines
+
+- `drainStack`  
+_effet immédiat_
+
+  Vide la pile d'appel de toutes les adresses de retour qui se sont accumulées lors de l'utilisation de l'instruction `gosub` sans rencontrer d'instruction `return`. A utiliser avec précaution, seulement quand on a la certitude de ne pas avoir à traiter les instructions `return` correspondantes.
+
+### **defer** - appel d'une routine après un laps de temps
+
+- `defer(delay,etiquette[,etiquette])`  
+_effet différé unique_
+
+  Après que le `delay` exprimé en ms soit écoulé alors mémorisation de l'emplacement de l'instruction courante dans la pile d'appel, puis débranchement à l'étiquette. Si plusieurs étiquettes, alors débranchement à une des étiquettes tirée au sort.
+
+  Cette instruction n'ayant pas d'effet immédiat, d'autres instructions peuvent avoir été excécutées après elle, avant que le débranchement ne soit déclenché.
+
+  Après déclenchement du débranchement, la première instruction `return` rencontrée provoquera le retour à la dernière instruction exécutée avant déclenchement du débranchement et cette dernière instruction sera ré-exécutée.
+
+  Une seule instruction `defer` peut-être prise en compte simultanéement. Si une nouvelle instruction `defer` est recontrée avant la fin du délai alors elle annule la précédente.
+
+### **undefer** - annule l'appel différé
+
+- `undefer`  
+_effet immédiat_
+
+  Annule l'appel de routine de la dernière instruction `defer` qui est en attente de déclenchement.
+
+### **is** - vérifie la présence d'un sprite en position relative
+
+- `is(nomSprite,colonneRelative,ligneRelative,etiquette[,etiquette])`  
+_effet immédiat_
+
+  Si un sprite nommé `nomSprite` est présent à la position relative par rapport au sprite alors débranchement à l'étiquette. Si plusieurs étiquettes, alors débranchement à une des étiquettes tirée au sort.
+
+  Quand un sprite est détecté, il est mémorisé dans le registre.
+
+### **isHere** - vérifie la présence d'un sprite en position absolue
+
+- `isHere(nomSprite,colonne,ligne,etiquette[,etiquette])`  
+_effet immédiat_
+
+  Si un sprite nommé `nomSprite` est présent à l'emplacement `colonne`,`ligne` alors débranchement à l'étiquette. Si plusieurs étiquettes, alors débranchement à une des étiquettes tirée au sort.
+
+  Quand un sprite est détecté, il est mémorisé dans le registre.
+
+### **isup** - vérifie la présence d'un sprite au dessus
+
+- `isUp(nomSprite,etiquette[,etiquette])`  
+_effet immédiat_
+
+  Si un sprite nommé `nomSprite` est présent au dessus du sprite alors débranchement à l'étiquette. Si plusieurs étiquettes, alors débranchement à une des étiquettes tirée au sort.
+
+### **isdown** - vérifie la présence d'un sprite au dessous
+
+- `isDown(nomSprite,etiquette[,etiquette])`  
+_effet immédiat_
+
+  Si un sprite nommé `nomSprite` est présent au dessous du sprite alors débranchement à l'étiquette. Si plusieurs étiquettes, alors débranchement à une des étiquettes tirée au sort.
+
+### **isright** - vérifie la présence d'un sprite à droite
+
+- `isRight(nomSprite,etiquette[,etiquette])`  
+_effet immédiat_
+
+  Si un sprite nommé `nomSprite` est présent à droite du sprite alors débranchement à l'étiquette. Si plusieurs étiquettes, alors débranchement à une des étiquettes tirée au sort.
+
+### **isleft** - vérifie la présence d'un sprite à gauche
+
+- `isLeft(nomSprite,etiquette[,etiquette])`  
+_effet immédiat_
+
+  Si un sprite nommé `nomSprite` est présent à gauche du sprite alors débranchement à l'étiquette. Si plusieurs étiquettes, alors débranchement à une des étiquettes tirée au sort.
+
+______________
+## Les verbes de gestion de la communication entre sprites
+_____________
+
+### **post** - émission d'un message avec ou sans données
+
+- `post(nomSprite,message)`  
+ou
+`post(nomSprite,message,data[,data]])`  
+_effet immédiat_
+
+  Le `message` est envoyé à tous les sprites nommés `nomSprite`. Des données peuvent être envoyées avec le message. Il n'y a pas de limitation aux nombres de données émises.
+
+### **postRegister** - émission d'un message vers le sprite mémorisé dans le registre
+### **receiveGoto** - débranchement si message reçu
+
+- `receiveGoto(message,etiquette)`  
+_effet immédiat_
+
+  Si le `message` a été envoyé au sprite alors il y a débranchement à l'étiquette au moment où l'instruction `receive` est rencontrée.
+
+### **onReceiveGoto** - débranchement à la réception d'un message
+
+- `onReceiveGoto(message,etiquette)`  
+_effet différé permanent_
+
+  Dès que le `message` est envoyé au sprite alors il y a débranchement à l'étiquette. 
+  
+  Attention, l'étiquette doit impérativement être suivi du verbe `receive` ou du verbe `unreceive` sinon une boucle infinie de débranchement vers l'étiquette va se produire entrainant le blocage du script.
+
+### **receive** - réception d'un message avec données
+
+- `receive(message,$variable[,$variable])`  
+_effet immédiat_
+
+  Si le message a été envoyé au sprite alors il y a récupération des données reçues dans les variables. Le nombre de variables n'est pas limité mais il ne doit pas être supérieur au nombre de données reçues.
+
+### **drainMailbox** - purge des messages en attente
+
+- `drainMailbox`  
+_effet immédiat_
+
+  Tous les messages reçus par le sprite qui n'ont pas été traités par une instruction `receive` ou `receiveGoto` sont détruits. Il ne pourront plus être traités.
+
+### **unreceive** - annule onReceiveGoto
+
+- `unreceive`
+
+  Met fin à l'effet de tous les verbes onReceiveGoto. Pour les réactiver, il faut les réexécuter.
+ 
+
+______________
+## Les verbes de gestion de l'attachement
+______________
+### **attach** - attache au sprite mémorisé dans le registre
+ Seulement si le sprite du registre est attachable
+### **unattach** - détache d'un sprite
+### **isAttach** - test l'attache
+### **followAttached** - suit les mouvements du sprite attaché
+### **detach** - détache les sprites pouvant être attaché
+### **attachable** - rend le sprite attachable
+  Par défaut, les sprites sont attachables
+### **unattachable** - rend le sprite non attachable
+______________
+## Les verbes de gestion des sprites
+_____________
+
+### **name** - donne un nom de famille au sprite
+
+- `name(nomSprite)`  
+_effet immédiat_
+
+  Attribut un nom de famille au sprite. Permet de faire des associations de détection d'événement en utilisant les instructions dédiées.
+
+### **kill** - suppression du sprite
+
+- `kill`  
+_effet immédiat_ / _rend la main_
+
+  Le sprite est définitivement supprimé.
+
+### **nop** - ne rien faire
+
+- `nop`  
+_effet immédiat_ / _rend la main_
+
+  Cette instruction ne fait rien mais consomme un cycle.
+
+_____________
+## Les verbes d'émission de sons
+______________
+
+### **playSound** - joue une séquence sonore
+
+- `playSound(audioId)`  
+_effet immédiat_
+
+  Joue la séquence sonore déclarée dans la page html par un tag `<audio>`.
+
+  Pour que le moteur retrouve le tag, il faut lui fournir un `audioId` qui respecte la terminologie des sélecteurs CSS. Par exemple si le tag est `<audio id="vent">` alors l'instruction sera écrite `playSound(#vent)`.
+
+### **loopSound** - joue en boucle une séquence sonore
+
+- `loopSound(audioId)`  
+_effet immédiat_
+
+  Joue en boucle la séquence sonore déclarée dans la page html par un tag `<audio>`.
+
+### **pauseSound** - met sur pause une séquence sonore
+
+- `pauseSound(audioId)`  
+_effet immédiat_
+
+  Met sur pause la lecture de la séquence sonore déclarée dans la page html par un tag `<audio>`. Pour reprendre la lecture, il faut utiliser l'instruction `playSound(audioId)`.
+
+### **stopSound** - arrête la lecture d'une séquence sonore
+
+- `stopSound(audioId)`  
+_effet immédiat_
+
+  Arrête la lecture de la séquence sonore déclarée dans la page html par un tag `<audio>`. La prochaine instruction `playSound(audioId)` reprendra la lecture au début
+  de la séquence.
+
+_____________
+## Les verbes d'aide au développement
+_____________
+
+### **nickname** - affecte un surnom
+
+- `nickname(surnom)`  
+_effet immédiat_
+
+  Affecte un surnom au sprite. Peut-être utile pour pauser une condition dans un debogueur.
+
+### **logon** - active les messages dans la console
+
+- `logon`  
+_effet permanent_
+
+  Active l'émission de messages de débogage dans la console. Chaque instruction exécutée du script est affichée dans la console du navigateur.
+
+### **logoff** - désactive les messages dans la console
+
+- `logoff`  
+_effet immédiat_
+
+  Met fin à l'émission de message de débogage dans la console.
+
+### **wait** - mise en attente limitée
+- `wait(nombre)`  
+_effet immédiat_ / _rend la main_
+
+  Mise en attente du script pendant le nombre de cycles indiqués.
+
+### **info** - affichage étiquette dans la console
+
+- `info`  
+_effet immédiat_
+
+  Emission dans la console de la dernière étiquette rencontrée dans le script.
