@@ -460,6 +460,11 @@ _effet immédiat_
 
   _L'appel de cette instruction ne déclenche pas l'animation, pour cela il faut utiliser l'instruction `anime`._
 
+  Exemple : 
+    [Page](http://heritier.herve.free.fr/RetroJS/docsamples/animation.html) /
+    [Scenario](http://heritier.herve.free.fr/RetroJS/docsamples/resources/animation.txt) /
+    [Ressource](http://heritier.herve.free.fr/RetroJS/docsamples/resources/11walk.png)
+
 ### **anime** - lance un animation
 
 - `anime(debut,fin)`  
@@ -469,6 +474,11 @@ _effet prolongé_
 
   _L'animation doit préalablement être chargée, pour cela il faut utiliser l'instruction `animation`._
 
+  Exemple : 
+    [Page](http://heritier.herve.free.fr/RetroJS/docsamples/animation.html) /
+    [Scenario](http://heritier.herve.free.fr/RetroJS/docsamples/resources/animation.txt) /
+    [Ressource](http://heritier.herve.free.fr/RetroJS/docsamples/resources/11walk.png)
+  
 ### **isAnimeGoto** - test l'image d'une animation
 ### **hide** - cache le sprite
 
