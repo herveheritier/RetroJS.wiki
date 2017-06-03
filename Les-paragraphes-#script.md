@@ -404,6 +404,32 @@ _effet immédiat_
 
   Appel d'une routine si la touche *keyCode* est relachée au moment de l'appel de la fonction. 
 
+### **clickable** - rend le sprite cliquable
+
+- `clickable`
+_directive (concerne `onClick`)_
+
+  Permet la capture des événements souris (ou pointeur sur écran tactile) pour le sprite.
+
+### **unclickable** - rend le sprite non cliquable
+
+- `unclickable`
+_directive (concerne `onClick`)_
+
+  Interrompt la capture des événements souris (ou pointeur sur écran tactile) pour le sprite.
+
+### **onClick** - débranchement sur clic
+
+- `onClick(etiquette[,etiquette])`
+_effet différé permanent_
+
+  Détection d'un clic (souris ou pointeur) sur le sprite nommé nomSprite. Quand la détection se produira alors il y aura un débranchement vers l'étiquette ou si plusieurs étiquettes sont données alors vers une des étiquettes tirée au sort (tirage au sort à chaque détection). Tout nouvel appel à l'instruction onClick viendra en remplacer l'effet. La détection sera possible si le sprite a été rendu cliquable par l'instruction `clickable`. La détection est suspendue par l'instruction `unclickable`.
+
+  Exemple : 
+    [Page](http://heritier.herve.free.fr/RetroJS/docsamples/taquin.html) /
+    [Scenario](http://heritier.herve.free.fr/RetroJS/docsamples/resources/taquin.txt) /
+    [Ressource](http://heritier.herve.free.fr/RetroJS/docsamples/resources/taquin.png)
+
 ________________
 ## Les verbes de gestion des image, animation et affichage
 _____________________
