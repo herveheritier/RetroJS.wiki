@@ -556,6 +556,7 @@ ______________
 _effet immédiat_
 
   Le nom du sprite est mémorisé à son emplacement actuel (colonne,ligne) dans la D-Map.
+Il est aussi retiré de son précédent emplacement dans la D-Map si il était déjà mémorisé.
 
 ### **dmapOut** - effacement dans la D-Map
 
