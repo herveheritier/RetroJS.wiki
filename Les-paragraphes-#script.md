@@ -182,6 +182,12 @@ suit jusqu'à la fin de la ligne sera ignoré.
   Les termes utilisés comme paramètres d'instruction peuvent être 
 des variables. Les variables sont préfixées par `$`.
 
+- `!constante`
+
+  Les termes utilisés comme paramètres d'instruction peuvent être
+des constantes de génération qui ont été valorisées dans le paragraphe
+#element appelant le script. Les constantes sont préfixées par `!`.
+
 - `instruction`  
 ou  
 `instruction(terme[,terme])`
