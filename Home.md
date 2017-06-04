@@ -132,9 +132,13 @@ ________________
 
      *Les verbes réservés : setVar, script*
 
-  - `#generateElement(nom[,nombre[,positions]])`
+  - `#generateElement(nom[,nombre[,listeDeConstantes]])`
 
-    Ce paragraphe qui doit rester vide, sert à la génération de sprites. La génération fait appel à la déclaration faite dans le paragraphe `#element(nom)` correspondant. Il permet de faire générer autant de sprites que précisé par le paramètre `nombre` (optionnel). Et si une liste de `positions` est fournie en paramètre, chaque sprite créé se verra attribuer l'une des positions fournies.
+    Ce paragraphe qui doit rester vide, sert à la génération de sprites. La génération fait appel à la déclaration faite dans le paragraphe `#element(nom)` correspondant. Il permet de faire générer autant de sprites que précisé par le paramètre `nombre` (optionnel). Et si une liste de `listeDeConstantes` est fournie en paramètre, chaque sprite créé se verra attribuer les constantes définies dans cette liste.
+
+    La `listeDeConstantes` est de la forme  
+`constante:valeur[;constante:valeur][/constante:valeur[;constante:valeur]]`  
+Exemple : [Page](http://heritier.herve.free.fr/RetroJS/docsamples/herbes.html) / [Scenario](http://heritier.herve.free.fr/RetroJS/docsamples/herbes.txt) / [Ressources](http://heritier.herve.free.fr/RetroJS/docsamples/herbes.png)
 
     Il peut y avoir plusieurs paragraphes `#generateElement`.
 
