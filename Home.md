@@ -138,7 +138,7 @@ ________________
 
     La `listeDeConstantes` est de la forme  
 `constante:valeur[;constante:valeur][/constante:valeur[;constante:valeur]]`  
-Exemple : [Page](http://heritier.herve.free.fr/RetroJS/docsamples/herbes.html) / [Scenario](http://heritier.herve.free.fr/RetroJS/docsamples/herbes.txt) / [Ressources](http://heritier.herve.free.fr/RetroJS/docsamples/herbes.png)
+Exemple : [Page](http://heritier.herve.free.fr/RetroJS/docsamples/herbes.html) / [Scenario](http://heritier.herve.free.fr/RetroJS/docsamples/resources/herbes.txt) / [Ressources](http://heritier.herve.free.fr/RetroJS/docsamples/resources/herbes.png)
 
     Il peut y avoir plusieurs paragraphes `#generateElement`.
 
