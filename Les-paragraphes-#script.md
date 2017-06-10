@@ -6,6 +6,7 @@ ________________
 - [Les verbes d'opération sur les variables](#les-verbes-dopération-sur-les-variables)
   - [**setVar** - affectation](#setvar---affectation)
   - [**compute** - calcul](#compute---calcul)
+  - [**setRandomVar** - nombre aléatoire](#setRandomVar---nombre aléatoire)
 - [Les verbes de gestion des collisions](#les-verbes-de-gestion-des-collisions)
   - [**colidable** - participe aux collisions](#colidable---participe-aux-collisions)
   - [**uncolidable** - ne participe pas aux collisions](#uncolidable---ne-participe-pas-aux-collisions)
@@ -230,6 +231,12 @@ ou
 `@motClef`s présents dans celle-ci.
 
   La formule est transformée en valeur par le moteur en utilisant l'instruction javascript eval. Cette particularité permet d'utiliser les capacités du langage javascript, mais c'est aussi un risque ; son utilisation doit être faites en connaissance de cause, ce peut-être un moyen pratique de hack du moteur mais aussi une faille de sécurité à ne pas négliger ! 
+
+### **setRandomVar** - nombre aléatoire
+
+- `setRandomVar($variable,min,max[,step])`
+
+  Tirage d'un nombre aléatoire compris entre `min` et `max`. Si `step` est présent alors le nombre tiré moins `min` est un multiple de `step`.
 
 ______________
 ## Les verbes de gestion des collisions
