@@ -6,7 +6,7 @@ ________________
 - [Les verbes d'opération sur les variables](#les-verbes-dopération-sur-les-variables)
   - [**setVar** - affectation](#setvar---affectation)
   - [**compute** - calcul](#compute---calcul)
-  - [**setRandomVar** - nombre aléatoire](#setRandomVar---nombre aléatoire)
+  - [**setRandomVar** - nombre aléatoire](#setRandomVar---nombre-aléatoire)
 - [Les verbes de gestion des collisions](#les-verbes-de-gestion-des-collisions)
   - [**colidable** - participe aux collisions](#colidable---participe-aux-collisions)
   - [**uncolidable** - ne participe pas aux collisions](#uncolidable---ne-participe-pas-aux-collisions)
