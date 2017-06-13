@@ -103,15 +103,7 @@ ________________
     Déclaration de chemin pour le déplacement de sprites. Permet d'intégrer dans le scénario des trajets que l'on pourra faire parcourir par des sprites. Facilite la scénarisation des déplacements d'un ou plusieurs sprites, comme par exemple les vaisseaux aliens dans un shoot'em up spatiale comme le jeu Galaga de Namco.
 
     Ce paragraphe est optionnel et un seul peut-être présent.
-
-  - `#generateFromMap`
-
-    Déclaration nécessaire pour que le moteur génère la map. 
-
-    *Un verbe réservé : path*
-
-     Ce paragraphe est optionnel et un seul peut-être présent. Si il est présent, le paragraphe `#map` doit aussi être présent.
-      
+     
   - `#script(nom)`
 
     Ce paragraphe sert à la déclaration d'un script. Il est identifié par son paramètre nom dont la valeur est libre et unique (deux scripts ne doivent pas avoir le même nom).
