@@ -227,8 +227,7 @@ ou
 
 - `compute($variable,formula)`
 
-  Calcul la valeur de la formule après avoir remplacé les éventuels
-`@motClef`s présents dans celle-ci.
+  Calcul la valeur de la formule après avoir remplacé les `@motClef` et les `$variable` présentes dans celle-ci. Si un `@motClef` ou une `$variable` peut prendre une valeur négative, il est conseillé de l'encadrer par des parenthèses quand il est précédé d'un signe moins dans la formule (évite que le compute retourne une valeur invalide pouvant provoquer le plantage du script).
 
   La formule est transformée en valeur par le moteur en utilisant l'instruction javascript eval. Cette particularité permet d'utiliser les capacités du langage javascript, mais c'est aussi un risque ; son utilisation doit être faites en connaissance de cause, ce peut-être un moyen pratique de hack du moteur mais aussi une faille de sécurité à ne pas négliger ! 
 
