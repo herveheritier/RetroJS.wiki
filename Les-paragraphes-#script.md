@@ -894,6 +894,14 @@ ______________
 ## Les verbes de gestion des sprites
 _____________
 
+### **create** - création d'un niveau sprite
+
+- `create(nomScript[,data[,data]])`
+_effet immédiat_
+
+  Création d'un nouveau sprite par appel d'un script avec passage de paramètres. Les paramètres sont transmis
+par un message `create` dans la mailbox du nouveau sprite. Il n'y a pas de limitation aux nombres de données émises.
+
 ### **name** - donne un nom de famille au sprite
 
 - `name(nomSprite)`  
