@@ -1,1 +1,0 @@
-https://github.com/herveheritier/RetroJS/wiki/Les-paragraphes-%23script#les-verbes-dop%C3%A9ration-sur-les-variables
