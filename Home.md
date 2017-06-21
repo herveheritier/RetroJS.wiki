@@ -7,7 +7,7 @@ _____________
 ## TODO
 documenter : 
 
-reset, getRegisterVar, ifEqualGoto, ifInfGoto, ifSupGoto, create, rotate, setRotation, setDxyOnAngle, move ( / _rend la main_), ifEqualGosub, ifInfGosub, ifSupGosub, followPath ( / _rend la main_), dequeue, enqueue, countNamed, printCenter, print, charMap, launchScenario, say, setDy, setDx, setRandomVar, 
+reset, getRegisterVar, ifEqualGoto, ifInfGoto, ifSupGoto, rotate, setRotation, setDxyOnAngle, move ( / _rend la main_), ifEqualGosub, ifInfGosub, ifSupGosub, followPath ( / _rend la main_), dequeue, enqueue, countNamed, printCenter, print, charMap, launchScenario, say, setDy, setDx, setRandomVar, 
 
 ________________
 
