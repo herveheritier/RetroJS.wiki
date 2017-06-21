@@ -107,6 +107,7 @@ ________________
   - [**attachable** - rend le sprite attachable](#attachable---rend-le-sprite-attachable)
   - [**unattachable** - rend le sprite non attachable](#unattachable---rend-le-sprite-non-attachable)
 - [Les verbes de gestion des sprites](#les-verbes-de-gestion-des-sprites)
+  - [**create** - création d'un nouveau sprite](#create---cr%C3%A9ation-dun-nouveau-sprite)
   - [**name** - donne un nom de famille au sprite](#name---donne-un-nom-de-famille-au-sprite)
   - [**kill** - suppression du sprite](#kill---suppression-du-sprite)
   - [**nop** - ne rien faire](#nop---ne-rien-faire)
@@ -894,9 +895,9 @@ ______________
 ## Les verbes de gestion des sprites
 _____________
 
-### **create** - création d'un niveau sprite
+### **create** - création d'un nouveau sprite
 
-- `create(nomScript[,data[,data]])`
+- `create(nomScript[,data[,data]])`  
 _effet immédiat_
 
   Création d'un nouveau sprite par appel d'un script avec passage de paramètres. Les paramètres sont transmis
