@@ -53,6 +53,7 @@ ________________
 - [Les verbes de gestion de la position du sprite](#les-verbes-de-gestion-de-la-position-du-sprite)
   - [**x** - position horizontale au pixel près](#x---position-horizontale-au-pixel-près)
   - [**y** - position verticale au pixel près](#y---position-verticale-au-pixel-près)
+  - [**xy** - position au pixel près](#xy---position-au-pixel-près)
   - [**col** - position colonne](#col---position-colonne)
   - [**row** - position ligne](#row---position-ligne)
   - [**replace** - repositionne](#replace---repositionne)
@@ -562,6 +563,11 @@ _effet immédiat_ / _rend la main_
 ### **y** - position verticale au pixel près
 
 - `y(y)`  
+_effet immédiat_ / _rend la main_
+
+### **xy** - position au pixel près
+
+- `xy(x,y)`  
 _effet immédiat_ / _rend la main_
 
 ### **col** - position colonne
